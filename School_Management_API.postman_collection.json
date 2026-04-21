@@ -1,0 +1,250 @@
+{
+  "info": {
+    "name": "School Management API",
+    "description": "APIs for managing school data with proximity-based sorting",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        },
+        "description": "Check if the server is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Add School",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Green Valley High School\",\n  \"address\": \"123 Main Street, New York\",\n  \"latitude\": 40.7128,\n  \"longitude\": -74.0060\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/addSchool",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "addSchool"]
+        },
+        "description": "Add a new school to the database"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Green Valley High School\",\n  \"address\": \"123 Main Street, New York\",\n  \"latitude\": 40.7128,\n  \"longitude\": -74.0060\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/addSchool",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "addSchool"]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"School added successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Green Valley High School\",\n    \"address\": \"123 Main Street, New York\",\n    \"latitude\": 40.7128,\n    \"longitude\": -74.0060\n  }\n}"
+        },
+        {
+          "name": "Validation Error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"address\": \"123 Main Street\",\n  \"latitude\": \"invalid\",\n  \"longitude\": -74.0060\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/addSchool",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "addSchool"]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    \"Name is required and must be a non-empty string\",\n    \"Latitude must be a valid number\"\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "List Schools by Proximity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/listSchools?latitude=40.7128&longitude=-74.0060",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "listSchools"],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "40.7128",
+              "description": "User's latitude"
+            },
+            {
+              "key": "longitude",
+              "value": "-74.0060",
+              "description": "User's longitude"
+            }
+          ]
+        },
+        "description": "Get all schools sorted by proximity to user's location"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/listSchools?latitude=40.7128&longitude=-74.0060",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "listSchools"],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "40.7128"
+                },
+                {
+                  "key": "longitude",
+                  "value": "-74.0060"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Schools retrieved and sorted by proximity\",\n  \"data\": {\n    \"userLocation\": {\n      \"latitude\": 40.7128,\n      \"longitude\": -74.0060\n    },\n    \"count\": 3,\n    \"schools\": [\n      {\n        \"id\": 1,\n        \"name\": \"Green Valley High School\",\n        \"address\": \"123 Main Street, New York\",\n        \"latitude\": 40.7128,\n        \"longitude\": -74.0060,\n        \"distance\": 0\n      },\n      {\n        \"id\": 2,\n        \"name\": \"Sunshine Academy\",\n        \"address\": \"456 Oak Avenue, Los Angeles\",\n        \"latitude\": 34.0522,\n        \"longitude\": -118.2437,\n        \"distance\": 3944.76\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Riverside Public School\",\n        \"address\": \"789 River Road, Chicago\",\n        \"latitude\": 41.8781,\n        \"longitude\": -87.6298,\n        \"distance\": 1191.73\n      }\n    ]\n  }\n}"
+        },
+        {
+          "name": "Missing Parameters",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/listSchools",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "listSchools"]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    \"User latitude is required\",\n    \"User longitude is required\"\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Sample: Add School (Los Angeles)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sunshine Academy\",\n  \"address\": \"456 Oak Avenue, Los Angeles\",\n  \"latitude\": 34.0522,\n  \"longitude\": -118.2437\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/addSchool",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "addSchool"]
+        },
+        "description": "Sample request to add a school in Los Angeles"
+      },
+      "response": []
+    },
+    {
+      "name": "Sample: Add School (Chicago)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Riverside Public School\",\n  \"address\": \"789 River Road, Chicago\",\n  \"latitude\": 41.8781,\n  \"longitude\": -87.6298\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/addSchool",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "addSchool"]
+        },
+        "description": "Sample request to add a school in Chicago"
+      },
+      "response": []
+    }
+  ]
+}
